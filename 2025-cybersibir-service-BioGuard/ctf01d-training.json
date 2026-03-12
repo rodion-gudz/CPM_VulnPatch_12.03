@@ -1,0 +1,37 @@
+{
+  "service_name": "2025-cybersibir-service-BioGuard",
+  "display_name": "Bioguard",
+  "ctf_event": "CyberSibir 2025",
+  "year": 2025,
+  "description": "Service with vulnerabilities for SibirCTF 2025",
+  "author": "vaahtoo",
+  "service_port": 4444,
+  "languages": [
+    "Python"
+  ],
+  "tech_stack": [
+    "Python",
+    "Django"
+  ],
+  "dependencies": {
+    "runtime": [
+      "requests",
+      "mimesis",
+      "Django~"
+    ],
+    "development": [],
+    "system": []
+  },
+  "vulnerabilities": [
+    {
+      "type": "Race Condition",
+      "description": "Race Condition",
+      "severity": "Low"
+    }
+  ],
+  "metadata": {
+    "difficulty": null,
+    "category": null,
+    "tags": []
+  }
+}

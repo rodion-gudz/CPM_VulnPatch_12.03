@@ -1,0 +1,38 @@
+{
+  "service_name": "2025-cybersibir-service-mspd",
+  "display_name": "Mspd",
+  "ctf_event": "CyberSibir 2025",
+  "year": 2025,
+  "description": "Данный проект представляет собой уязвимый сервис, использовавшийся на CTF-соревновании CyberSibir 2025.",
+  "author": null,
+  "service_port": 1015,
+  "languages": [
+    "Go"
+  ],
+  "tech_stack": [
+    "Go",
+    "Alpine Linux"
+  ],
+  "dependencies": {
+    "runtime": [],
+    "development": [],
+    "system": []
+  },
+  "vulnerabilities": [
+    {
+      "type": "SQL Injection",
+      "description": "SQL injection",
+      "severity": "High"
+    },
+    {
+      "type": "Path Traversal",
+      "description": "Path Traversal",
+      "severity": "Medium"
+    }
+  ],
+  "metadata": {
+    "difficulty": null,
+    "category": null,
+    "tags": []
+  }
+}

@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CTF Задания - Предприятие 3826</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Добро пожаловать на Предприятие 3826</h1>
+        <p>Выберите задание для устранения киберугрозы:</p>
+        <form method="post">
+            {% for task_id, task in tasks.items() %}
+                <div class="task">
+                    <input type="radio" id="{{ task_id }}" name="task" value="{{ task_id }}" required>
+                    <label for="{{ task_id }}">{{ task['title'] }}</label>
+                    <p>{{ task['description'] }}</p>
+                </div>
+            {% endfor %}
+            <input type="submit" value="Начать задание">
+        </form>
+    </div>
+</body>
+</html>

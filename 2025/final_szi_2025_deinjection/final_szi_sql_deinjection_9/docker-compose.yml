@@ -1,0 +1,13 @@
+services:
+      service:
+        build: .
+        expose:
+          - 5000
+        networks:
+          - net
+        restart: always
+
+networks:
+  net:
+    external:
+      name: bitnsc_frp_containers

@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ task['title'] }} - Предприятие 3826</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>{{ task['title'] }}</h1>
+        <p>{{ task['description'] }}</p>
+        {% if message %}
+            <div class="message">{{ message|safe }}</div>
+        {% endif %}
+        <form method="post">
+            <textarea name="code" maxlength="10000">{{ code }}</textarea><br>
+            <input type="submit" value="Отправить на проверку">
+        </form>
+        <form method="post" action="{{ url_for('reset') }}">
+            <input type="submit" value="Сбросить изменения">
+        </form>
+        <a href="{{ url_for('index') }}">Вернуться к выбору заданий</a>
+    </div>
+</body>
+</html>

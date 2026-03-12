@@ -1,0 +1,74 @@
+{
+  "service_name": "2023-service-sibirctf-sx",
+  "display_name": "Sibirctf Sx",
+  "ctf_event": "SibirCTF 2023",
+  "year": 2023,
+  "description": "for SibirCTF 2023",
+  "author": "Timur Koyshinov",
+  "service_port": 3080,
+  "languages": [
+    "Python"
+  ],
+  "tech_stack": [
+    "Python",
+    "FastAPI",
+    "Nginx"
+  ],
+  "dependencies": {
+    "runtime": [
+      "Faker",
+      "requests",
+      "aiosqlite",
+      "annotated-types",
+      "anyio",
+      "black",
+      "certifi",
+      "click",
+      "coverage",
+      "exceptiongroup",
+      "fastapi",
+      "greenlet",
+      "h11",
+      "httpcore",
+      "httptools",
+      "httpx",
+      "idna",
+      "iniconfig",
+      "mypy-extensions",
+      "packaging",
+      "pathspec",
+      "platformdirs",
+      "pluggy",
+      "pydantic",
+      "pydantic_core",
+      "pytest",
+      "pytest-asyncio",
+      "python-dotenv",
+      "python-multipart",
+      "PyYAML",
+      "sniffio",
+      "SQLAlchemy",
+      "starlette",
+      "tomli",
+      "typing_extensions",
+      "uvicorn",
+      "uvloop",
+      "watchfiles",
+      "websockets"
+    ],
+    "development": [],
+    "system": []
+  },
+  "vulnerabilities": [
+    {
+      "type": "Path Traversal",
+      "description": "path traversal",
+      "severity": "Medium"
+    }
+  ],
+  "metadata": {
+    "difficulty": null,
+    "category": null,
+    "tags": []
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "service_name": "2025-cybersibir-service-bank",
+  "display_name": "Bank",
+  "ctf_event": "CyberSibir 2025",
+  "year": 2025,
+  "description": "Сервис представляет из себя Биржу по покупке кибервалюты, где можно создавать, покупать и продавать продукты + Clone repo;",
+  "author": null,
+  "service_port": 5432,
+  "languages": [
+    "JavaScript"
+  ],
+  "tech_stack": [],
+  "dependencies": {
+    "runtime": [
+      "@types/express",
+      "@types/ws",
+      "bcryptjs",
+      "body-parser",
+      "class-transformer",
+      "class-validator",
+      "cookie-parser",
+      "cors",
+      "dotenv",
+      "express",
+      "jimp",
+      "jsonwebtoken",
+      "multer",
+      "pg",
+      "reflect-metadata",
+      "routing-controllers",
+      "ts-node",
+      "tsconfig-paths",
+      "typeorm",
+      "typeorm-ts-node-commonjs",
+      "ws",
+      "@emotion/styled",
+      "@fontsource/vt323",
+      "@mui/icons-material",
+      "@mui/material",
+      "@testing-library/dom",
+      "@testing-library/jest-dom",
+      "@testing-library/react",
+      "@testing-library/user-event",
+      "axios",
+      "debug",
+      "js-cookie",
+      "react",
+      "react-dom",
+      "react-router-dom",
+      "react-scripts",
+      "web-vitals"
+    ],
+    "development": [
+      "@types/express-session",
+      "@types/jsonwebtoken",
+      "copyfiles",
+      "ts-node-dev",
+      "typescript"
+    ],
+    "system": []
+  },
+  "vulnerabilities": [
+    {
+      "type": "Race Condition",
+      "description": "Race Condition",
+      "severity": "Low"
+    }
+  ],
+  "metadata": {
+    "difficulty": null,
+    "category": null,
+    "tags": []
+  }
+}
