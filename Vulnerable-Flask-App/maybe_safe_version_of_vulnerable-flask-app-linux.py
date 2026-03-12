@@ -41,6 +41,8 @@ def hello_ssti():
     if request.args.get('name') is not None:
         name = request.args.get('name')
         template = """<div>
+
+    {{surname}}
         <h1>Hello</h1>
         {{ name }}
 </div>
@@ -48,8 +50,10 @@ def hello_ssti():
         import logging
         logging.basicConfig(filename="restapi.log", level=logging.INFO)
         logging.info("hello name=%r", name)
-        return render_template_string(template, name=name)
+        return render_template_string(template, name=name, surname=surname)
     return jsonify(data="name is required"), 400
+
+import string
 
 @app.route("/get_users")
 def get_users():
@@ -82,7 +86,7 @@ def read_file():
     try:
         from pathlib import Path
         filename = request.args.get('filename',"")
-        base = Path("/home/kali/Desktop").resolve()
+        base = Path(__file__).resolve()
         path = (base / filename).resolve()
         if base != path and base not in path.parents:
             return jsonify(data="Invalid filename"), 400

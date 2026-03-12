@@ -1,0 +1,530 @@
+<repo-to-text>
+Directory: Vulnerable-API
+
+Directory Structure:
+<directory_structure>
+.
+├── .gitignore
+├── README.md
+├── app.py
+├── custom_db.py
+├── hhi.py
+├── lfi.py
+├── req.txt
+├── rfi.py
+├── sqli.py
+├── ssti.py
+├── swagger.yml
+│   └── templates/home.html
+└── xss.py
+</directory_structure>
+
+<content full_path="swagger.yml">
+openapi: 3.0.0
+info:
+  title: "Vulnerable Flask Application"
+  description: "An API with vulnerable path for different vulnerabilities"
+  version: "1.0.0"
+
+servers:
+  - url: "/api"
+
+paths:
+  /xssnovuln:
+    get:
+      operationId: "xss.novuln"
+      tags:
+        - "XSS Vulnerability"
+      summary: "Reflected XSS using GET method"
+      responses:
+        "200":
+          description: "reflect the username from username paramter"
+  /xssreflected:
+    post:
+      operationId: "xss.reflected"
+      tags:
+        - xss
+      summary: "XSS using POST method"
+      requestBody:
+        description: "reflect the username parameter"
+        required: True
+        content:
+          application/json:
+            schema:
+              x-body-name: "xss"
+              $ref: "#/components/schemas/xss"
+      responses:
+        "200":
+          description: "this is the username"
+  /lfinovuln:
+    get:
+      operationId: "lfi.lfinovuln"
+      tags:
+        - "LFI Vulnerability"
+      summary: "LFI using GET method"
+      responses:
+        "200":
+          description: "return a file from the dir"
+  /lfivuln:
+    post:
+      operationId: "lfi.lfivuln"
+      tags:
+        - lfi
+      summary: "LFI using POST method"
+      requestBody:
+        description: "get file, but no proper protection"
+        required: True
+        content:
+          application/json:
+            schema:
+              x-body-name: "lfi"
+              $ref: "#/components/schemas/lfi"
+      responses:
+        "200":
+          description: "this is the file output"
+  /rfinovuln:
+    get:
+      operationId: "rfi.rfinovuln"
+      tags:
+        - "RFI Vulnerability"
+      summary: "RFI using GET method"
+      responses:
+        "200":
+          description: "return a file from the dir"
+  /rfivuln:
+    post:
+      operationId: "rfi.rfivuln"
+      tags:
+        - rfi
+      summary: "RFI using POST method"
+      requestBody:
+        description: "get Image, but no proper protection"
+        required: True
+        content:
+          application/json:
+            schema:
+              x-body-name: "rfi"
+              $ref: "#/components/schemas/rfi"
+      responses:
+        "200":
+          description: "this is the image output"
+  /hhinovuln:
+    get:
+      operationId: "hhi.hhinovuln"
+      tags:
+        - "Host Header Injection Vulnerability"
+      summary: "HHI using GET method"
+      responses:
+        "200":
+          description: "return a email for reseting"
+  /hhivuln:
+    post:
+      operationId: "hhi.hhivuln"
+      tags:
+        - hhi
+      summary: "HHI using POST method"
+      requestBody:
+        description: "email reset but it is not reflected"
+        required: True
+        content:
+          application/json:
+            schema:
+              x-body-name: "hhi"
+              $ref: "#/components/schemas/hhi"
+      responses:
+        "200":
+          description: "this is the reset link"
+  /sstinovuln:
+    get:
+      operationId: "ssti.sstinovuln"
+      tags:
+        - "SSTI Vulnerability"
+      summary: "SSTI using GET method"
+      responses:
+        "200":
+          description: "return a math eval"
+  /sstivuln:
+    post:
+      operationId: "ssti.sstivuln"
+      tags:
+        - ssti
+      summary: "SSTI using POST method"
+      requestBody:
+        description: "math evals are not protected"
+        required: True
+        content:
+          application/json:
+            schema:
+              x-body-name: "ssti"
+              $ref: "#/components/schemas/ssti"
+      responses:
+        "200":
+          description: "this is used to evaluting math expressions"
+  /sqlinovuln:
+    get:
+      operationId: "sqli.sqlinovuln"
+      tags:
+        - "SQLI Vulnerability"
+      summary: "SQLI using GET method"
+      responses:
+        "200":
+          description: "login using creds"
+  /sqlivuln:
+    post:
+      operationId: "sqli.sqlivuln"
+      tags:
+        - sqli
+      summary: "SQLI using POST method"
+      requestBody:
+        description: "login not protected"
+        required: True
+        content:
+          application/json:
+            schema:
+              x-body-name: "sqli"
+              $ref: "#/components/schemas/sqli"
+      responses:
+        "200":
+          description: "login using creds"
+components:
+  schemas:
+    xss:
+      type: "object"
+      required:
+        - username
+      properties:
+        username:
+          type: "string"
+    lfi:
+      type: "object"
+      required:
+        - filename
+      properties:
+        filename:
+          type: "string"
+    rfi:
+      type: "object"
+      required:
+        - imagelink
+      properties:
+        imagelink:
+          type: "string"
+    hhi:
+      type: "object"
+      required:
+        - email
+      properties:
+        email:
+          type: "string"
+    ssti:
+      type: "object"
+      required:
+        - mathexp
+      properties:
+        mathexp:
+          type: "string"
+    sqli:
+      type: "object"
+      required:
+        - username
+        - password
+      properties:
+        username:
+          type: "string"
+        password:
+          type: "string"
+</content>
+
+<content full_path="xss.py">
+
+def novuln():
+    return "This is just a simple response"
+
+
+def reflected(xss):
+    username = xss.get("username", "noprovided")
+
+    if username:
+        return {"msg": f"Hello, {username}"}, 200
+    else:
+        return {"msg": f"Error"}, 400
+
+</content>
+
+<content full_path="custom_db.py">
+import sqlite3
+
+def setup_db():
+    conn = sqlite3.connect("vulns.db", check_same_thread=False)
+
+    vulns = [
+        "xss, 1",
+        "lfi, 2",
+        "rfi, 3",
+        "hhi, 4",
+        "sqli, 5",
+        "ssti, 6",
+    ]
+
+    table ="""CREATE TABLE USERS(USERNAME VARCHAR(255), PASSWORD VARCHAR(255));"""
+    conn.execute(table)
+
+    table ="""CREATE TABLE vulns(NAME VARCHAR(255), ID VARCHAR(255));"""
+    conn.execute(table)
+
+    for vuln in vulns:
+        ins = f"INSERT INTO vulns VALUES ({vuln})"
+        conn.execute(ins)
+
+    ins = f"INSERT INTO USERS VALUES (mike, kaines)"
+    conn.execute(ins)
+
+    ins = f"INSERT INTO USERS VALUES (admin, admin)"
+    conn.execute(ins)
+
+    conn.commit()
+</content>
+
+<content full_path="README.md">
+# Vulnerable API Python Application
+
+This project is an intentionally vulnerable API-based Python application that uses Flask, Jinja, and SQLite3. It has been deliberately designed with multiple vulnerabilities, including XSS (Cross-Site Scripting), SQLi (SQL Injection), HHI (HTTP Header Injection), LFI (Local File Inclusion), RFI (Remote File Inclusion), and SSTI (Server-Side Template Injection). The purpose of this project is to provide a playground for educational purposes and to test and understand automated API scanners and security testing tools.
+
+**Disclaimer**: This project should only be used in a controlled environment and for educational purposes. Do not deploy it in a production environment or expose it to the public as it can be used to exploit and damage systems if not handled responsibly.
+
+## Setup Instructions
+
+```bash
+git clone https://github.com/yourusername/vulnerable-api.git
+cd vulnerable-api
+```
+
+### Install the required Python packages:
+
+```bash
+pip install -r req.txt
+```
+
+### Run the application:
+
+```bash   
+python app.py
+
+Access the application in your web browser by navigating to http://localhost:8000.
+```
+
+## Vulnerabilities
+
+The application contains the following vulnerabilities:
+
+1. Cross-Site Scripting (XSS)
+
+The application is susceptible to Cross-Site Scripting attacks. These vulnerabilities occur when unvalidated user inputs are rendered directly in the HTML page, allowing malicious scripts to be executed in the context of the website.
+
+2. SQL Injection (SQLi)
+
+The application is vulnerable to SQL Injection attacks. SQLi occurs when user-supplied data is not properly sanitized or validated, allowing an attacker to execute arbitrary SQL commands on the database.
+
+3. HOST Header Injection (HHI)
+
+The application is vulnerable to HOST Header Injection attacks. This vulnerability allows an attacker to inject malicious HOST headers, potentially leading to various security issues like cache poisoning or cross-site scripting.
+
+4. Local File Inclusion (LFI)
+
+The application is susceptible to Local File Inclusion attacks. This vulnerability allows an attacker to include and execute local files on the server, potentially exposing sensitive information or executing arbitrary code.
+
+5. Remote File Inclusion (RFI)
+
+The application is vulnerable to Remote File Inclusion attacks. RFI occurs when user-supplied input is used to include remote files from external servers, leading to potential code execution and unauthorized access.
+
+6. Server-Side Template Injection (SSTI)
+
+The application is prone to Server-Side Template Injection attacks. SSTI occurs when user input is used directly in server-side templates, potentially leading to code execution on the server.
+
+## Contributing
+
+If you would like to contribute to this project by adding more vulnerabilities, improving existing ones, or enhancing the overall codebase, you are welcome to submit a pull request. Please follow the guidelines and ensure that the vulnerabilities added are safe and for educational purposes only.
+
+## Disclaimer
+
+This project is for educational purposes only. Do not use it for any malicious intent. The authors and contributors of this project are not responsible for any misuse or damage caused by this software.
+
+Use this project responsibly and only in controlled environments. Do not deploy it in a production environment or expose it to the public. Stay ethical and abide by the law.
+License
+
+This project is licensed under the MIT License.
+
+This README provides an overview of the vulnerable API Python application. Remember that the primary goal of this project is educational, and users should exercise caution when running and testing it. Make sure to use this responsibly and only in environments you have permission to test and evaluate. Happy learning and happy testing!
+</content>
+
+<content full_path="lfi.py">
+def fetchfile(name):
+    try:
+        file = open(name).read()
+    except:
+        file = ""
+    return file
+
+def lfinovuln():
+    return f"This is just a simple response {fetchfile('req.txt')}"
+
+
+def lfivuln(lfi):
+    filename = lfi.get("filename", "readme.txt")
+
+    if filename:
+        return {"msg": f"response, {fetchfile(filename)}" }, 200
+    else:
+        return {"msg": f"Error"} , 400
+
+</content>
+
+<content full_path="req.txt">
+connexion[swagger-ui]==2.14.1
+
+</content>
+
+<content full_path="app.py">
+import flask.json
+import json
+flask.json.JSONEncoder = json.JSONEncoder
+flask.json.JSONDecoder = json.JSONDecoder
+
+from flask import render_template
+from custom_db import setup_db 
+import connexion
+
+import os
+try:
+    os.remove("vulns.db")
+except:
+    pass
+
+try:
+    setup_db()
+except:
+    pass
+
+app = connexion.App(__name__, specification_dir="./")
+app.add_api("swagger.yml")
+
+@app.route("/")
+def home():
+    return render_template("home.html")
+
+if __name__ == "__main__":
+    app.run(host="0.0.0.0", port=8000, debug=True)
+
+
+</content>
+
+<content full_path="sqli.py">
+import sqlite3
+
+conn = sqlite3.connect("vulns.db", check_same_thread=False)
+
+def sqlinovuln():
+    return "This is just a simple response"
+
+
+def sqlivuln(sqli):
+    username = sqli.get("username", "noprovided")
+    password = sqli.get("password", "noprovided")
+
+    if username and password:
+        cur = conn.cursor()
+        try:
+            cur.execute(f"SELECT * FROM USERS WHERE USERNAME='{username}'")
+            users = cur.fetchall()
+        except Exception as e:
+            return {"msg": f"{e}"}, 200
+        return {"msg": f"Hello, {users}"}, 200
+    else:
+        return {"msg": f"Error"}, 400
+</content>
+
+<content full_path="hhi.py">
+from flask import request
+
+def hhinovuln():
+    return f"This is hhi no vuln"
+
+
+def hhivuln(hhi):
+    headerss = request.headers
+    print(f"headers: {headerss}")
+    
+    try:
+        h  = headerss["Host"]
+    except Exception as e:
+        print(f"failed: {e}")
+        h = "temo.com"
+
+    if headerss:
+        return {"msg": f"response, <a href='{h}'>"}, 200
+    else:
+        return {"msg": f"failed"}, 400
+
+</content>
+
+<content full_path="rfi.py">
+import requests
+
+def fetchimage(name):
+    try:
+        file = requests.get(url=name, timeout=2, verify=False).text
+    except:
+        file = ""
+    return file
+
+def rfinovuln():
+    return f"This is just a simple image"
+
+
+def rfivuln(rfi):
+    filename = rfi.get("imagelink", "http://google.com")
+
+    if filename:
+        return {"msg": f"response, {fetchimage(filename)}"}, 200
+    else:
+        return {"msg": f"Error"}, 400
+
+</content>
+
+<content full_path="ssti.py">
+from flask import request
+from jinja2 import Template
+
+def sstinovuln():
+    return f"This is ssti no vuln, 49"
+
+
+def sstivuln(ssti):
+    exp = ssti.get("mathexp", "test")
+    test = Template("my temp: " + exp)
+    if exp:
+        return {"msg": test.render()}, 200
+    else:
+        return {"msg": f"Error"}, 400
+
+</content>
+
+<content full_path="templates/home.html">
+<!-- templates/home.html -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Vulnerable Flask Application</title>
+</head>
+<body>
+    <h1>
+        Hello, World!
+    </h1>
+</body>
+</html>
+
+</content>
+
+</repo-to-text>
